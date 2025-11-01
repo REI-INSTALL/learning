@@ -56,3 +56,17 @@ button:hover {
 .equal:hover {
     background: #a0166b;
 }
+#piano-btn {
+  background-color: black;
+  color: white;
+  padding: 20px 40px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#piano-btn:active {
+  background-color: crimson;
+}

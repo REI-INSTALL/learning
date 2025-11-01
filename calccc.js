@@ -45,3 +45,29 @@ function backspace() {
     currentInput = currentInput.slice(0, -1);
     updateDisplay(currentInput || "0");
 }
+const btn = document.getElementById('piano-btn');
+const sound = document.getElementById('piano-sound');
+
+// ensure playback is reset and allowed
+sound.preload = "auto";
+
+btn.addEventListener('mousedown', () => {
+  sound.currentTime = 0;   // start from beginning each time
+  sound.play();
+});
+
+btn.addEventListener('mouseup', () => {
+  sound.pause();
+  sound.currentTime = 0;   // reset when released
+});
+
+// also support touch (mobile)
+btn.addEventListener('touchstart', () => {
+  sound.currentTime = 0;
+  sound.play();
+}, { passive: true });
+
+btn.addEventListener('touchend', () => {
+  sound.pause();
+  sound.currentTime = 0;
+}, { passive: true });
